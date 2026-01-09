@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BrainBlitz 🧠</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #8360c3, #2ebf91);
+    text-align: center;
+    color: white;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .card {
+    background: rgba(0,0,0,0.3);
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 400px;
+    margin: auto;
+  }
+
+  button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    opacity: 0.8;
+  }
+
+  #timer {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>🧠 BrainBlitz</h1>
+
+<div class="card">
+  <div id="timer">Time: 10</div>
+  <h2 id="question">Loading...</h2>
+
+  <button onclick="checkAnswer(0)" id="btn0"></button>
+  <button onclick="checkAnswer(1)" id="btn1"></button>
+  <button onclick="checkAnswer(2)" id="btn2"></button>
+  <button onclick="checkAnswer(3)" id="btn3"></button>
+</div>
+
+<h2 id="result"></h2>
+
+<script>
+  const questions = [
+    {
+      q: "What comes next? 2, 4, 8, ?",
+      options: ["10", "12", "16", "18"],
+      answer: 2
+    },
+    {
+      q: "Which one is different?",
+      options: ["Circle", "Square", "Triangle", "Apple"],
+      answer: 3
+    },
+    {
+      q: "5 + 3 × 2 = ?",
+      options: ["16", "11", "13", "10"],
+      answer: 1
+    }
+  ];
+
+  let current = 0;
+  let score = 0;
+  let timeLeft = 10;
+  let timer;
+
+  function loadQuestion() {
+    if (current >= questions.length) {
+      endGame();
+      return;
+    }
+
+    timeLeft = 10;
+    document.getElementById("timer").textContent = "Time: " + timeLeft;
+
+    const q = questions[current];
+    document.getElementById("question").textContent = q.q;
+
+    for (let i = 0; i < 4; i++) {
+      document.getElementById("btn" + i).textContent = q.options[i];
+    }
+
+    timer = setInterval(() => {
+      timeLeft--;
+      document.getElementById("timer").textContent = "Time: " + timeLeft;
+
+      if (timeLeft === 0) {
+        clearInterval(timer);
+        current++;
+        loadQuestion();
+      }
+    }, 1000);
+  }
+
+  function checkAnswer(choice) {
+    clearInterval(timer);
+    if (choice === questions[current].answer) {
+      score++;
+    }
+    current++;
+    loadQuestion();
+  }
+
+  function endGame() {
+    document.querySelector(".card").style.display = "none";
+    document.getElementById("result").innerHTML =
+      "🎯 Your Score: " + score + "/" + questions.length +
+      "<br><br>🧠 Brain Power: " +
+      (score === 3 ? "Genius" : score === 2 ? "Smart" : "Keep Practicing");
+  }
+
+  loadQuestion();
+</script>
+
+</body>
+</html>
